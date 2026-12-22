@@ -1,6 +1,6 @@
 const fs=require('node:fs');
-const di=process.env.MAKEFUN_INPUT_DIR||'/input';
-const oo=process.env.MAKEFUN_OUTPUT_DIR||'/output';
+const di=process.env.MAKEFUN_INPUT_DIR??'/input';
+const oo=process.env.MAKEFUN_OUTPUT_DIR??'/output';
 const f=fs.readdirSync(di).find(x=>x.endsWith('.in'));
 const id=f.slice(0,-3);
 const rows=fs.readFileSync(di+'/'+f,'utf8').split('\n');
