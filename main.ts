@@ -1,0 +1,11 @@
+const fs=require('node:fs');
+const di=process.env.MAKEFUN_INPUT_DIR||'/input';
+const oo=process.env.MAKEFUN_OUTPUT_DIR||'/output';
+const f=fs.readdirSync(di).find(x=>x.endsWith('.in'));
+const id=f.slice(0,-3);
+const rows=fs.readFileSync(di+'/'+f,'utf8').split('\n');
+if(rows[rows.length-1]==='')rows.pop();
+const ko=(r)=>{let i=r.indexOf('\t');if(i<0)return r;let j=r.indexOf('\t',i+1);return j<0?r.slice(i+1):r.slice(i+1,j)};
+const ck=(a,b)=>{let i=0,j=0;for(;;){if(i>=a.length&&j>=b.length)return 0;if(i>=a.length)return-1;if(j>=b.length)return 1;const ca=a[i],cb=b[j];const da=ca>='0'&&ca<='9',db=cb>='0'&&cb<='9';if(da&&db){let si=i,sj=j;while(i<a.length&&a[i]>='0'&&a[i]<='9')i++;while(j<b.length&&b[j]>='0'&&b[j]<='9')j++;let x=a.slice(si,i).replace(/^0+/,'')||'0',y=b.slice(sj,j).replace(/^0+/,'')||'0';if(x.length!==y.length)return x.length-y.length;if(x!==y)return x<y?-1:1;continue;}if(da&&!db)return ca.charCodeAt(0)-cb.charCodeAt(0);if(!da&&db)return ca.charCodeAt(0)-cb.charCodeAt(0);const d=ca.charCodeAt(0)-cb.charCodeAt(0);if(d)return d;i++;j++;}};
+rows.sort((x,y)=>ck(ko(x),ko(y)));
+fs.writeFileSync(oo+'/'+id+'.out',rows.map(r=>r+'\n').join(''));
